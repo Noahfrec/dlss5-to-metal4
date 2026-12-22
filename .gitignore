@@ -1,0 +1,10 @@
+build/
+*.metallib
+*.air
+*.dll
+*.dylib
+*.so
+*.lib
+*.exp
+*.pdb
+.DS_Store

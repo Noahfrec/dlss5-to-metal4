@@ -1,0 +1,26 @@
+name: Verify DLSS 5 to Metal 4 Translation Layer
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  linux-unit-tests:
+    name: Core Math & Frontend Unit Tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone repository (SHA-256 compatible)
+        run: |
+          git clone --depth=1 --branch "${{ github.ref_name }}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run Translation Tests
+        run: ctest --test-dir build --output-on-failure
