@@ -2,7 +2,7 @@
 
 A lightweight C/C++/Objective-C++ translation layer that intercepts **NVIDIA DLSS 5** via **Streamline** (`sl.interposer.dll`) and routes Super Resolution, Ray Reconstruction, and Frame Generation calls to Apple **Metal 4 / MetalFX** (`MTL4FXTemporalScaler`, `MTL4FXTemporalDenoisedScaler`, and `MTL4FXFrameInterpolator`).
 
-Built around the same shared unified_upscaler.h abstraction used by xess3-to-metal4 and fsr4-to-metal4, so all three upscaler frontends share one Metal 4 backend.
+Built around the same shared `unified_upscaler.h` abstraction used by `xess3-to-metal4` and `fsr4-to-metal4`, so all three upscaler frontends share one Metal 4 backend.
 
 > **Scope Note:** DLSS 5 **3D-Guided Neural Rendering** is intentionally omitted; queries for unsupported feature IDs cleanly return `SL_RESULT_ERROR_FEATURE_MISSING`.
 
